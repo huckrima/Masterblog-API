@@ -23,8 +23,6 @@ POSTS = [
     {"id": 2, "title": "Second post", "content": "This is the second post."},
 ]
 
-count = 0
-
 
 @app.route('/api/posts/<id>', methods=['GET'])
 def get_post(id):
@@ -115,11 +113,11 @@ def list_posts():
     # sorting
     if sort_field:
         reverse = direction == "desc"
-        posts = sorted(POSTS, key=lambda x: x[sort_field].lower(), reverse=reverse)
+        sorted_posts = sorted(POSTS, key=lambda x: x[sort_field].lower(), reverse=reverse)
     else:
-        posts = POSTS
+        sorted_posts = POSTS
 
-    return jsonify(posts), 200
+    return jsonify(sorted_posts), 200
 
 
 
