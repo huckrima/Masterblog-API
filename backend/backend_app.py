@@ -4,7 +4,7 @@ from flask_swagger_ui import get_swaggerui_blueprint
 
 
 SWAGGER_URL="/api/docs"  # (1) swagger endpoint e.g. HTTP://localhost:5002/api/docs
-API_URL = "frontend/static/masterblog.json"  # (2) ensure you create this dir and file
+API_URL = "/static/masterblog.json"  # (2) ensure you create this dir and file
 
 swagger_ui_blueprint = get_swaggerui_blueprint(
     SWAGGER_URL,
@@ -24,9 +24,13 @@ POSTS = [
 ]
 
 
-@app.route('/api/posts', methods=['GET'])
-def get_posts():
-    return jsonify(POSTS)
+@app.route('/api/posts/<id>', methods=['GET'])
+def get_post(id):
+    for post in POSTS:
+        if str(post.get("id")) == id:
+            return jsonify(post), 200
+    return jsonify({"error": "Post not found"}), 404
+
 
 
 @app.route('/api/posts', methods=['POST'])
