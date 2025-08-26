@@ -23,6 +23,8 @@ POSTS = [
     {"id": 2, "title": "Second post", "content": "This is the second post."},
 ]
 
+count = 0
+
 
 @app.route('/api/posts/<id>', methods=['GET'])
 def get_post(id):
@@ -42,7 +44,8 @@ def add_post():
         return jsonify({"error": "Missing title or content"}), 400
 
     # create new ID
-    new_id = len(POSTS) + 1
+    new_id = max([item["id"] for item in data], default=0) + 1
+
 
     new_post = {
         "id": new_id,
